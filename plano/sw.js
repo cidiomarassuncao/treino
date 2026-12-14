@@ -1,5 +1,5 @@
 // Guarda a tela de abertura para o atalho funcionar mesmo com internet fraca.
-const CACHE = 'plano-v1';
+const CACHE = 'plano-v2';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
