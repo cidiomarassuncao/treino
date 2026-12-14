@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plano Financeiro</title>
+<meta name="theme-color" content="#15203B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#15203B;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center}
+  img{width:96px;height:96px;border-radius:24px}
+  h1{font-size:22px;margin:0;font-weight:700}
+  p{margin:0;color:rgba(255,255,255,.72);font-size:14.5px;max-width:320px}
+  a.btn{display:inline-block;background:#fff;color:#15203B;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:16px;font-size:16px}
+  a.btn:focus-visible{outline:3px solid #3DD6A3;outline-offset:3px}
+  .hint{font-size:12.5px;color:rgba(255,255,255,.55)}
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/icon-192.png" alt="">
+  <h1>Plano Financeiro</h1>
+  <p id="msg">Abrindo…</p>
+  <a class="btn" id="abrir" href="https://claude.ai/artifact/VHS3NUXLy9QaSah4tatQvR">Abrir o Plano Financeiro</a>
+  <p class="hint">Se pedir login, entre com a sua conta do Claude.</p>
+</main>
+<script>
+  // Endereço do app no Claude. O app só abre para quem tem acesso (você e quem você convidar).
+  var APP = 'https://claude.ai/artifact/VHS3NUXLy9QaSah4tatQvR';
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+  // Abre sozinho uma vez por abertura do ícone; ao voltar, mostra o botão.
+  var aberto = false;
+  try { aberto = sessionStorage.getItem('plano_aberto') === '1'; } catch (e) {}
+  if (!aberto) {
+    try { sessionStorage.setItem('plano_aberto', '1'); } catch (e) {}
+    setTimeout(function(){ location.href = APP; }, 250);
+  } else {
+    document.getElementById('msg').textContent = 'Toque no botão para abrir.';
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible') document.getElementById('msg').textContent = 'Toque no botão para abrir.';
+  });
+</script>
+</body>
+</html>
